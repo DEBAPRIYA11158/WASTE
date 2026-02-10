@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification - Waste Management Tracker</title>
+    <link rel="stylesheet" href="otp-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="particles"></div>
+    
+    <div class="otp-container">
+        <div class="otp-card">
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <h1>Waste Management Tracker</h1>
+                <p class="tagline">Secure Access Verification</p>
+            </div>
+
+            <div class="otp-content" id="phoneSection">
+                <div class="icon-header">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h2>Enter Your Phone Number</h2>
+                <p class="description">We'll send you a verification code</p>
+
+                <form id="phoneForm">
+                    <div class="phone-input-group">
+                        <div class="country-code">
+                            <i class="fas fa-flag"></i>
+                            <select id="countryCode">
+                                <option value="+1">+1 (US)</option>
+                                <option value="+44">+44 (UK)</option>
+                                <option value="+91" selected>+91 (IN)</option>
+                                <option value="+86">+86 (CN)</option>
+                                <option value="+81">+81 (JP)</option>
+                            </select>
+                        </div>
+                        <input type="tel" id="phoneNumber" placeholder="Enter phone number" maxlength="10" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Send OTP
+                    </button>
+                </form>
+            </div>
+
+            <div class="otp-content hidden" id="otpSection">
+                <div class="icon-header success">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2>Enter Verification Code</h2>
+                <p class="description">We've sent a 6-digit code to <span id="displayPhone"></span></p>
+
+                <form id="otpForm">
+                    <div class="otp-inputs">
+                        <input type="text" maxlength="1" class="otp-input" data-index="0" />
+                        <input type="text" maxlength="1" class="otp-input" data-index="1" />
+                        <input type="text" maxlength="1" class="otp-input" data-index="2" />
+                        <input type="text" maxlength="1" class="otp-input" data-index="3" />
+                        <input type="text" maxlength="1" class="otp-input" data-index="4" />
+                        <input type="text" maxlength="1" class="otp-input" data-index="5" />
+                    </div>
+
+                    <div class="timer-section">
+                        <p id="timerText">Code expires in <span id="timer">60</span> seconds</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check-circle"></i>
+                        Verify OTP
+                    </button>
+
+                    <button type="button" class="btn btn-secondary" id="resendBtn" disabled>
+                        <i class="fas fa-redo"></i>
+                        Resend Code
+                    </button>
+
+                    <button type="button" class="btn btn-link" id="changeNumberBtn">
+                        <i class="fas fa-edit"></i>
+                        Change Phone Number
+                    </button>
+                </form>
+            </div>
+
+            <div class="otp-content hidden" id="successSection">
+                <div class="success-animation">
+                    <div class="checkmark-circle">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <h2>Verification Successful!</h2>
+                <p class="description">You have been successfully verified</p>
+                <button class="btn btn-primary" id="continueBtn">
+                    <i class="fas fa-arrow-right"></i>
+                    Continue to Dashboard
+                </button>
+            </div>
+
+            <div class="security-badge">
+                <i class="fas fa-lock"></i>
+                <span>Secure & Encrypted</span>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-card">
+                <i class="fas fa-clock"></i>
+                <h3>Quick Verification</h3>
+                <p>Get verified in seconds</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure Process</h3>
+                <p>Your data is protected</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>SMS Delivery</h3>
+                <p>Instant code delivery</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="otp-script.js"></script>
+</body>
+</html>

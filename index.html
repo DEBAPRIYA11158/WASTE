@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Management Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="particles"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <i class="fas fa-recycle logo-icon"></i>
+            </div>
+            <h1>Waste Management Tracker</h1>
+            <p class="subtitle">Professional waste collection & management services</p>
+            <div class="guarantee-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>3-Day Cleaning Guarantee</span>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-trash-alt"></i>
+                </div>
+                <h3>Total Waste</h3>
+                <p class="stat-value" id="totalWaste">0 kg</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon recyclable">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <h3>Recyclable</h3>
+                <p class="stat-value" id="recyclableWaste">0 kg</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon non-recyclable">
+                    <i class="fas fa-ban"></i>
+                </div>
+                <h3>Non-Recyclable</h3>
+                <p class="stat-value" id="nonRecyclableWaste">0 kg</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon organic">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Organic</h3>
+                <p class="stat-value" id="organicWaste">0 kg</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2><i class="fas fa-plus-circle"></i> Add Waste Entry</h2>
+                <form id="wasteForm">
+                    <div class="form-group">
+                        <label for="wasteType">Waste Type</label>
+                        <select id="wasteType" required>
+                            <option value="">Select type</option>
+                            <option value="recyclable">Recyclable</option>
+                            <option value="non-recyclable">Non-Recyclable</option>
+                            <option value="organic">Organic</option>
+                            <option value="hazardous">Hazardous</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wasteWeight">Weight (kg)</label>
+                        <input type="number" id="wasteWeight" step="0.1" min="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wasteLocation">Location</label>
+                        <input type="text" id="wasteLocation" placeholder="e.g., Building A, Floor 2" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wasteDate">Collection Date</label>
+                        <input type="date" id="wasteDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wasteNotes">Notes (Optional)</label>
+                        <textarea id="wasteNotes" rows="3" placeholder="Additional information..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Entry
+                    </button>
+                </form>
+            </div>
+
+            <div class="records-section">
+                <div class="records-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Waste Records</h2>
+                    <button class="btn btn-secondary" id="clearAll">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+                <div id="recordsList" class="records-list"></div>
+            </div>
+        </div>
+
+        <div class="guarantee-section">
+            <div class="guarantee-card">
+                <div class="guarantee-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h2>Our 3-Day Cleaning Guarantee</h2>
+                <p class="guarantee-description">
+                    We guarantee to clean and collect all reported waste within 3 business days of your submission. 
+                    Your satisfaction and a clean environment are our top priorities!
+                </p>
+                <div class="guarantee-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Fast Response Time</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Professional Team</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Eco-Friendly Disposal</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>100% Satisfaction</span>
+                    </div>
+                </div>
+                <button class="btn btn-guarantee" id="requestCleanup">
+                    <i class="fas fa-broom"></i> Request Cleanup Service
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cleanupModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-calendar-check"></i>
+                <h2>Schedule Cleanup Service</h2>
+            </div>
+            <form id="cleanupForm">
+                <div class="form-group">
+                    <label for="cleanupName">Full Name</label>
+                    <input type="text" id="cleanupName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="cleanupPhone">Phone Number</label>
+                    <input type="tel" id="cleanupPhone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="cleanupAddress">Address</label>
+                    <textarea id="cleanupAddress" rows="3" placeholder="Enter complete address" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="cleanupPreferredDate">Preferred Date</label>
+                    <input type="date" id="cleanupPreferredDate" required>
+                </div>
+                <div class="guarantee-info">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Our team will contact you within 24 hours and complete the cleanup within 3 business days.</p>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-paper-plane"></i> Submit Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Waste Management Tracker. All rights reserved.</p>
+        <p>Committed to a cleaner, greener future 🌍</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
