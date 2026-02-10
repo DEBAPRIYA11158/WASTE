@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Confirmed - Waste Management Tracker</title>
+    <link rel="stylesheet" href="confirmation-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="particles"></div>
+    
+    <div class="confirmation-container">
+        <div class="confirmation-card">
+            <!-- Success Animation -->
+            <div class="success-animation">
+                <div class="checkmark-wrapper">
+                    <div class="checkmark-circle">
+                        <i class="fas fa-check checkmark-icon"></i>
+                    </div>
+                    <div class="success-ripple"></div>
+                </div>
+            </div>
+
+            <!-- Header -->
+            <div class="confirmation-header">
+                <h1>Service Request Confirmed!</h1>
+                <p class="subtitle">Your waste cleanup has been successfully scheduled</p>
+            </div>
+
+            <!-- Service Details -->
+            <div class="service-details">
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Request ID</h3>
+                        <p id="requestId">#WMT-2026-001</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Customer Name</h3>
+                        <p id="customerName">John Doe</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Contact Number</h3>
+                        <p id="customerPhone">+91 9876543210</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Service Address</h3>
+                        <p id="serviceAddress">123 Green Street, Eco City</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Preferred Date</h3>
+                        <p id="preferredDate">February 12, 2026</p>
+                    </div>
+                </div>
+
+                <div class="detail-card highlight">
+                    <div class="detail-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Guaranteed Completion</h3>
+                        <p id="completionDate">February 15, 2026</p>
+                        <span class="guarantee-badge">3-Day Guarantee</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline-section">
+                <h2><i class="fas fa-route"></i> What Happens Next?</h2>
+                <div class="timeline">
+                    <div class="timeline-item completed">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Request Submitted</h4>
+                            <p>Your service request has been received</p>
+                            <span class="timeline-time">Just now</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item active">
+                        <div class="timeline-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Team Contact</h4>
+                            <p>Our team will call you within 24 hours</p>
+                            <span class="timeline-time">Within 24 hours</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Service Dispatch</h4>
+                            <p>Cleanup team will be dispatched to your location</p>
+                            <span class="timeline-time">On scheduled date</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-broom"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Cleanup Complete</h4>
+                            <p>Professional waste collection and disposal</p>
+                            <span class="timeline-time">Within 3 days</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-section">
+                <h3><i class="fas fa-headset"></i> Need Help?</h3>
+                <div class="contact-options">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Call Us</strong>
+                            <p>1-800-WASTE-MGT</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email Support</strong>
+                            <p>support@wastetracker.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-comments"></i>
+                        <div>
+                            <strong>Live Chat</strong>
+                            <p>Available 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="downloadBtn">
+                    <i class="fas fa-download"></i>
+                    Download Confirmation
+                </button>
+                <button class="btn btn-secondary" id="trackBtn">
+                    <i class="fas fa-search"></i>
+                    Track Service
+                </button>
+                <button class="btn btn-outline" id="backBtn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Dashboard
+                </button>
+            </div>
+
+            <!-- Footer Message -->
+            <div class="footer-message">
+                <div class="eco-badge">
+                    <i class="fas fa-leaf"></i>
+                    <span>Thank you for choosing eco-friendly waste management!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="confirmation-script.js"></script>
+</body>
+</html>

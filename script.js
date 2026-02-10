@@ -80,9 +80,13 @@ class WasteTracker {
         // Calculate guaranteed completion date (3 business days)
         const completionDate = this.calculateCompletionDate(preferredDate);
 
+        // Generate request ID
+        const requestId = this.generateRequestId();
+
         // Save cleanup request
         const request = {
             id: Date.now(),
+            requestId,
             name,
             phone,
             address,
@@ -94,12 +98,26 @@ class WasteTracker {
 
         this.saveCleanupRequest(request);
 
+        // Store for confirmation page
+        localStorage.setItem('latestServiceRequest', JSON.stringify(request));
+
         // Show success message
-        alert(`✅ Cleanup Request Submitted Successfully!\n\nName: ${name}\nPreferred Date: ${this.formatDate(preferredDate)}\nGuaranteed Completion: ${this.formatDate(completionDate)}\n\nOur team will contact you within 24 hours!`);
+        this.showNotification('✅ Request submitted successfully! Redirecting to confirmation...', 'success');
 
         // Reset form and close modal
         document.getElementById('cleanupForm').reset();
         this.closeModal();
+
+        // Redirect to confirmation page after a short delay
+        setTimeout(() => {
+            window.location.href = 'confirmation.html';
+        }, 1500);
+    }
+
+    generateRequestId() {
+        const year = new Date().getFullYear();
+        const random = Math.floor(Math.random() * 9000) + 1000;
+        return `#WMT-${year}-${random}`;
     }
 
     calculateCompletionDate(startDate) {
@@ -243,3 +261,30 @@ class WasteTracker {
 
 // Initialize the application
 const tracker = new WasteTracker();
+
+// Add notification animations
+const notificationStyle = document.createElement('style');
+notificationStyle.textContent = `
+    @keyframes slideInRight {
+        from {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideOutRight {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(notificationStyle);
